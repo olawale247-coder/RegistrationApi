@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register Page</title>
+    <style>
+            body {
+                font-family: Arial, sans-serif;
+                background-color: #f4f4f4;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                height: 100vh;
+            }
+            .card { background-color: #fff; padding: 20px; border-radius: 8px; box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); width: 300px; }
+            h2 { text-align: center; margin-bottom: 20px; }
+            input { width: 100%; padding: 10px; margin: 10px 0; border: 1px solid #ccc; border-radius: 4px; }
+            button { width: 100%; padding: 10px; background-color: #007bff; color: white; border: none; border-radius: 4px; cursor: pointer; }
+            button:hover { background-color: #0056b3; }
+            .error { color: red; text-align: center; margin-top: 10px; }
+            .success { color: green; text-align: center; margin-top: 10px; }
+            .link { text-align: center; margin-top: 10px; }
+
+        </style>
+</head>
+<body>
+<div class="card">
+    <h2>Sign Up</h2>
+
+    <form th:action="@{/register}" th:object="${user}" method="post">
+        <label for="username">Username:</label> 
+        <input type="text" th:field="*{username}" id="username" name="username" required autofocus>
+        <div class="error" th:if="${usernameError}" th:text=" ${usernameError}" ></div>
+        <div class="error" th:if="${#fields.hasErrors('username')}" th:errors="*{username}"></div>
+
+        <label>Email:</label>
+        <input id="email" placeholder="email" type="email" th:field="*{email}" name="email" required>
+        <div class="error" th:if="${emailError}" th:text="${emailError}"></div>
+        <div class="error" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></div>
+
+        <label>Password:</label>
+        <input id="password" placeholder="password" type="password" th:field="*{password}" name="password" required>
+        <div class="error" th:if="${passwordError}" th:text="${passwordError}"></div>
+        <div class="error" th:if="${#fields.hasErrors('password')}" th:errors="*{password}"></div>
+
+        <label>Country:</label>
+        <input id="country" placeholder="country" type="text" th:field="*{country}" name="country" required>
+        <div class="error" th:if="${countryError}" th:text="${countryError}"></div>
+        <div class="error" th:if="${#fields.hasErrors('country')}" th:errors="*{country}"></div>
+
+        <label>City:</label>
+        <input id="city" placeholder="city" type="text" th:field="*{city}" name="city" required>
+        <div class="error" th:if="${cityError}" th:text="${cityError}"></div>
+        <div class="error" th:if="${#fields.hasErrors('city')}" th:errors="*{city}"></div>
+
+        <label>Age:</label>
+        <input id="age" placeholder="age" type="number" th:field="*{age}" name="age" required>
+        <div class="error" th:if="${ageError}" th:text="${ageError}"></div>
+        <div class="error" th:if="${#fields.hasErrors('age')}" th:errors="*{age}"></div>
+
+        <label>Gender:</label>
+        <input id="gender" placeholder="gender" type="text" th:field="*{gender}" name="gender" required>
+        <div class="error" th:if="${genderError}" th:text="${genderError}"></div>
+        <div class="error" th:if="${#fields.hasErrors('gender')}" th:errors="*{gender}"></div>
+
+        <label>Phone Number:</label>
+        <input id="phoneNumber" placeholder="phone number" type="text" th:field="*{phoneNumber}" name="phoneNumber" required>
+        <div class="error" th:if="${phoneNumberError}" th:text="${phoneNumberError}"></div>
+        <div class="error" th:if="${#fields.hasErrors('phoneNumber')}" th:errors="*{phoneNumber}"></div>
+
+        <label>BVN:</label>
+        <input id="bvn" placeholder="bvn" type="number" th:field="*{bvn}" name="bvn" required>
+        <div class="error" th:if="${bvnError}" th:text="${bvnError}"></div>
+        <div class="error" th:if="${#fields.hasErrors('bvn')}" th:errors="*{bvn}"></div>
+
+        <button type="submit">Sign Up</button>
+    </form>
+
+    <div class="link">
+        you don get account already?<a th:href="@{/login}">Login</a>
+    </div>
+    
+</div>
+</body>
+</html>
+        
